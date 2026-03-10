@@ -37,6 +37,9 @@ export type ResolvedBrowserConfig = {
   ssrfPolicy?: SsrFPolicy;
   extraArgs: string[];
   relayBindHost?: string;
+  stealth: boolean;
+  userAgent?: string;
+  windowSize?: string;
 };
 
 export type ResolvedBrowserProfile = {
@@ -293,6 +296,9 @@ export function resolveBrowserConfig(
     : [];
   const ssrfPolicy = resolveBrowserSsrFPolicy(cfg);
   const relayBindHost = cfg?.relayBindHost?.trim() || undefined;
+  const stealth = cfg?.stealth === true;
+  const userAgent = cfg?.userAgent?.trim() || undefined;
+  const windowSize = cfg?.windowSize?.trim() || undefined;
 
   return {
     enabled,
@@ -315,6 +321,9 @@ export function resolveBrowserConfig(
     ssrfPolicy,
     extraArgs,
     relayBindHost,
+    stealth,
+    userAgent,
+    windowSize,
   };
 }
 

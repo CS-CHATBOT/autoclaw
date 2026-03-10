@@ -72,4 +72,20 @@ export type BrowserConfig = {
    * the relay must be reachable from a different network namespace.
    */
   relayBindHost?: string;
+  /**
+   * Enable anti-bot detection stealth mode.
+   * When true, adds flags to avoid automated browser detection.
+   * Default: false (opt-in to avoid breaking existing setups)
+   */
+  stealth?: boolean;
+  /**
+   * Custom User-Agent string.
+   * If not provided and stealth=true, a realistic desktop UA will be used.
+   */
+  userAgent?: string;
+  /**
+   * Window size for headed browser (format: "width,height").
+   * Default: "1920,1080"
+   */
+  windowSize?: string;
 };

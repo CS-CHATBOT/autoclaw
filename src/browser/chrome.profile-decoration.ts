@@ -180,6 +180,40 @@ export function decorateOpenClawProfile(
     // User-selected browser theme color (pref name: browser.theme.user_color2).
     setDeep(prefs, ["browser", "theme", "user_color2"], desiredColorInt);
   }
+
+  // Anti-bot fingerprinting preferences
+  // Block notifications, geolocation, MIDI, push to reduce fingerprint surface
+  setDeep(prefs, ["profile", "default_content_setting_values", "notifications"], 2);
+  setDeep(prefs, ["profile", "default_content_setting_values", "geolocation"], 2);
+  setDeep(prefs, ["profile", "default_content_setting_values", "midi_sysex"], 2);
+  setDeep(prefs, ["profile", "default_content_setting_values", "push_notifications"], 2);
+  setDeep(prefs, ["profile", "default_content_setting_values", "media_stream"], 1); // allow camera/mic for sites that need
+
+  // Managed defaults (Chrome newer versions)
+  setDeep(prefs, ["profile", "managed_default_content_settings", "notifications"], 2);
+  setDeep(prefs, ["profile", "managed_default_content_settings", "geolocation"], 2);
+  setDeep(prefs, ["profile", "managed_default_content_settings", "midi_sysex"], 2);
+  setDeep(prefs, ["profile", "managed_default_content_settings", "push_messaging"], 2);
+
+  // Exclude automation switches from being shown
+  setDeep(prefs, ["profile", "exclude_switches"], ["enable-automation", "enable-logging"]);
+
+  // Browser behavior tweaks
+  setDeep(prefs, ["browser", "show_home_button"], false);
+  setDeep(prefs, ["browser", "check_default_browser"], false);
+  setDeep(prefs, ["browser", "enable_do_not_track"], true);
+  setDeep(prefs, ["browser", "block_third_party_cookies"], true);
+  setDeep(prefs, ["browser", "enable_autofill"], false);
+  setDeep(prefs, ["browser", "password_manager_enabled"], false);
+  setDeep(prefs, ["browser", "clear_data_on_exit"], false);
+
+  // Always open PDFs externally
+  setDeep(prefs, ["plugins", "always_open_pdf_externally"], true);
+
+  // Disable translation prompts
+  setDeep(prefs, ["translate", "enabled"], false);
+  setDeep(prefs, ["translate", "blocked_languages"], ["en", "vi"]);
+
   safeWriteJson(preferencesPath, prefs);
 
   try {

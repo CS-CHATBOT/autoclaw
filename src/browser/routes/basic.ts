@@ -92,6 +92,9 @@ export function registerBrowserBasicRoutes(app: BrowserRouteRegistrar, ctx: Brow
       noSandbox: current.resolved.noSandbox,
       executablePath: current.resolved.executablePath ?? null,
       attachOnly: profileCtx.profile.attachOnly,
+      stealth: current.resolved.stealth,
+      userAgent: current.resolved.userAgent ?? null,
+      windowSize: current.resolved.windowSize ?? null,
     });
   });
 

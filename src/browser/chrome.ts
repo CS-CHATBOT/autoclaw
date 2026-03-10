@@ -276,20 +276,53 @@ export async function launchOpenClawChrome(
       "--password-store=basic",
     ];
 
+    // Stealth / Anti-bot detection flags (enabled via config.stealth)
+    if (resolved.stealth) {
+      args.push(
+        "--disable-blink-features=AutomationControlled",
+        "--disable-infobars",
+        "--disable-extensions",
+        "--disable-client-side-phishing-detection",
+        "--disable-default-apps",
+        "--disable-hang-monitor",
+        "--disable-prompt-on-repost",
+        "--disable-renderer-backgrounding",
+        "--disable-site-isolation-trials",
+        "--enable-webgl",
+        "--enable-accelerated-2d-canvas",
+        "--enable-gpu-rasterization",
+        "--enable-low-res-tiling",
+        "--lang=en-US,en",
+      );
+    }
+
+    // Headless flags (best-effort)
     if (resolved.headless) {
-      // Best-effort; older Chromes may ignore.
       args.push("--headless=new");
       args.push("--disable-gpu");
     }
+
+    // Sandbox flags (needed for containers)
     if (resolved.noSandbox) {
       args.push("--no-sandbox");
       args.push("--disable-setuid-sandbox");
     }
+
     if (process.platform === "linux") {
       args.push("--disable-dev-shm-usage");
     }
 
-    // Append user-configured extra arguments (e.g., stealth flags, window size)
+    // Custom user agent (overrides default)
+    if (resolved.userAgent) {
+      args.push(`--user-agent=${resolved.userAgent}`);
+    }
+
+    // Window size for headed mode
+    if (resolved.windowSize) {
+      args.push(`--window-size=${resolved.windowSize}`);
+    }
+
+    // Append user-configured extra arguments (e.g. custom stealth flags, window size)
     if (resolved.extraArgs.length > 0) {
       args.push(...resolved.extraArgs);
     }
